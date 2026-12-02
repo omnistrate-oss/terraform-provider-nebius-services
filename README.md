@@ -40,10 +40,16 @@ resource "nebius_services_postgres_cluster" "app" {
   provider = nebius-services
 
   deployment_mode = "ha-standby"
+  instance_preset = "4vcpu-16gb"
   storage_size    = 50
   extensions      = ["pg_trgm"]
 }
 ```
+
+Every cluster resource sizes its VMs with `instance_preset`, which is a Nebius `cpu-d3` preset:
+`2vcpu-8gb` (the default), `4vcpu-16gb`, `8vcpu-32gb` or `16vcpu-64gb`. A change is applied in
+place and moves the pods to new VMs one at a time. `storage_size` sets the volume of each
+member or node in GiB. The number of members or nodes follows from `deployment_mode`.
 
 Terraform infers the provider of a resource from the part of the resource type before the
 first underscore, which is `nebius` for these resources. Every resource therefore sets
