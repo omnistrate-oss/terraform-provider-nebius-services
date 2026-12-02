@@ -12,11 +12,11 @@ on:
       environment:
         description: 'Omnistrate environment type'
         required: false
-        default: 'Dev'
+        default: 'Prod'
         type: choice
         options:
-          - Dev
           - Prod
+          - Dev
 
 permissions:
   contents: read

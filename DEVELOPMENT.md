@@ -69,14 +69,14 @@ and rejection rules, validation and import. They create nothing.
 
 ## Acceptance tests
 
-The acceptance tests create real clusters in the Dev environment. Each test creates a
+The acceptance tests create real clusters in the Prod environment by default. Each test creates a
 `single`, private cluster, changes a modifiable parameter, checks an endpoint, imports the
 cluster and deletes it. Terraform deletes the cluster at the end of a test, also when a step
 fails.
 
 ```shell
 export NEBIUS_SERVICES_API_KEY=...        # API key of the test organization
-export NEBIUS_SERVICES_ENVIRONMENT=Dev    # the default for the tests
+export NEBIUS_SERVICES_ENVIRONMENT=Prod   # Prod is the default. Dev tests the Dev plan versions.
 make testacc TESTARGS='-run TestAccPostgres'
 ```
 
