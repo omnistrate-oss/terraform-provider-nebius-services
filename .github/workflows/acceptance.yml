@@ -1,0 +1,47 @@
+# Acceptance tests create real clusters, so they run only on manual dispatch. They need
+# the NEBIUS_SERVICES_API_KEY repository secret.
+name: Acceptance tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Go test name pattern, such as TestAccPostgres. The default runs every acceptance test, one at a time.'
+        required: false
+        default: 'TestAcc'
+      environment:
+        description: 'Omnistrate environment type'
+        required: false
+        default: 'Dev'
+        type: choice
+        options:
+          - Dev
+          - Prod
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    name: Acceptance tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          cache: true
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      - run: go mod download
+      - env:
+          TF_ACC: '1'
+          NEBIUS_SERVICES_API_KEY: ${{ secrets.NEBIUS_SERVICES_API_KEY }}
+          NEBIUS_SERVICES_ENVIRONMENT: ${{ inputs.environment }}
+        run: go test -v -timeout 280m -p 1 -parallel 1 -run '${{ inputs.tests }}' ./internal/provider/
