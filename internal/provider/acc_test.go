@@ -23,7 +23,7 @@ import (
 )
 
 // The acceptance tests create real clusters. They run when TF_ACC is set, and they need
-// NEBIUS_SERVICES_API_KEY. NEBIUS_SERVICES_ENVIRONMENT defaults to Dev for them.
+// NEBIUS_SERVICES_API_KEY. NEBIUS_SERVICES_ENVIRONMENT defaults to Prod, as in the provider.
 //
 // NEBIUS_SERVICES_ACC_REGION_SQL sets the region of the Postgres, MySQL and ClickHouse
 // tests (default us-north1), and NEBIUS_SERVICES_ACC_REGION_STREAMING the region of
@@ -44,9 +44,6 @@ func accPreCheck(t *testing.T) {
 	t.Helper()
 	if os.Getenv(envAPIKey) == "" {
 		t.Fatalf("%s must be set for acceptance tests", envAPIKey)
-	}
-	if os.Getenv(envEnvironment) == "" {
-		t.Setenv(envEnvironment, "Dev")
 	}
 }
 
