@@ -368,7 +368,7 @@ func (r *instanceResource) Update(ctx context.Context, req resource.UpdateReques
 			return
 		}
 		inst, err = c.WaitRunning(ctx, off, sub.ValueString(), id.ValueString(),
-			client.WaitOptions{Interval: r.data.pollInterval, ModifiedBefore: before.LastModifiedAt})
+			client.WaitOptions{Interval: r.data.pollInterval, AfterUpdate: true})
 		if err != nil {
 			resp.Diagnostics.AddError("The cluster did not become RUNNING after the change", err.Error())
 			return

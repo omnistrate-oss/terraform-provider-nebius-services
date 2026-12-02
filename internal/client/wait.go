@@ -24,9 +24,9 @@ const maxTransientErrors = 5
 type WaitOptions struct {
 	// Interval is the time between two describe calls. It is 15 seconds when zero.
 	Interval time.Duration
-	// ModifiedBefore is the instance's last modification time before an update. The wait
-	// then ignores a RUNNING status until the instance shows that the update started.
-	ModifiedBefore string
+	// AfterUpdate makes the wait ignore a RUNNING status until the instance shows that
+	// the update started, or until StartGrace has passed.
+	AfterUpdate bool
 	// StartGrace is how long a wait after an update accepts an unchanged RUNNING
 	// instance before it treats the update as applied. It is 2 minutes when zero.
 	StartGrace time.Duration
@@ -47,7 +47,7 @@ func (c *Client) WaitRunning(ctx context.Context, o *Offering, subscriptionID, i
 		grace = 2 * time.Minute
 	}
 	start := time.Now()
-	started := opts.ModifiedBefore == ""
+	started := !opts.AfterUpdate
 	errs := 0
 	last := ""
 	for {
@@ -64,7 +64,7 @@ func (c *Client) WaitRunning(ctx context.Context, o *Offering, subscriptionID, i
 			errs = 0
 			last = inst.Status
 			status := strings.ToUpper(inst.Status)
-			if !started && (status != StatusRunning || inst.LastModifiedAt != opts.ModifiedBefore || time.Since(start) > grace) {
+			if !started && (status != StatusRunning || time.Since(start) > grace) {
 				started = true
 			}
 			if started && status == StatusRunning {
