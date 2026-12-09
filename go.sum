@@ -136,8 +136,8 @@ github.com/mitchellh/reflectwalk v1.0.2 h1:G2LzWKi524PWgd3mLHV8Y5k7s6XUvT0Gef6zx
 github.com/mitchellh/reflectwalk v1.0.2/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
 github.com/oklog/run v1.2.0 h1:O8x3yXwah4A73hJdlrwo/2X6J62gE5qTMusH0dvz60E=
 github.com/oklog/run v1.2.0/go.mod h1:mgDbKRSwPhJfesJ4PntqFUbKQRZ50NgmZTSPlFA0YFk=
-github.com/omnistrate-oss/omnistrate-sdk-go v0.1.3 h1:YF3OLuTrht/tgHvtfunu8JzSuyw99mnxHBm0k8xjVBQ=
-github.com/omnistrate-oss/omnistrate-sdk-go v0.1.3/go.mod h1:eUi3vI9HtKWm+cxNzUt1+RXuDmoIE1dN5HH5g681d9s=
+github.com/omnistrate-oss/omnistrate-sdk-go v0.1.4 h1:xKRIPanLXwl4RLDTkVzDhAYKGwUvXU1seb3/GaF5CKw=
+github.com/omnistrate-oss/omnistrate-sdk-go v0.1.4/go.mod h1:eUi3vI9HtKWm+cxNzUt1+RXuDmoIE1dN5HH5g681d9s=
 github.com/pjbgf/sha1cd v0.3.2 h1:a9wb0bp1oC2TGwStyn0Umc/IGKQnEgF0vVaZ8QF8eo4=
 github.com/pjbgf/sha1cd v0.3.2/go.mod h1:zQWigSxVmsHEZow5qaLtPYxpcKMMQpa09ixqBxuCS6A=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
